@@ -110,15 +110,32 @@ document.getElementById('theme').onclick = () => {
   cp.onclick = async () => { try { await navigator.clipboard.writeText(out.value); cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy result', 1400); } catch (e) {} };
 })();
 
-// ---------- mapping demo ----------
+// ---------- mapping demo (with variables) ----------
 (function () {
-  const M = { mail: 'ada@example.com', url: 'https://10.0.0.1/some/very/long/path?x=1', sig: 'Thanks,\nAda' };
+  const M = { mail: 'ada@example.com', url: 'https://10.0.0.1/some/very/long/path?x=1', sig: 'Thanks,\nAda',
+              standup: 'Standup {{date}} ({{weekday}})\nYesterday: ' };
+  const pad = n => String(n).padStart(2, '0');
+  function expand(t) {
+    const d = new Date();
+    const vars = { date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+                   time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
+                   weekday: d.toLocaleDateString('en-US', { weekday: 'long' }),
+                   uuid: (crypto.randomUUID ? crypto.randomUUID() : '00000000-0000-4000-8000-000000000000').toUpperCase() };
+    return t.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in vars ? vars[k] : m));
+  }
   const inp = document.getElementById('mapKey'), hit = document.getElementById('mapHit');
   function show() {
     const q = inp.value.trim().toLowerCase();
     const key = M[q] !== undefined ? q : Object.keys(M).find(k => q && k.startsWith(q));
-    if (key) { hit.className = 'hit'; hit.textContent = M[key] + '\n\n↵ pastes this'; }
-    else { hit.className = 'hit none'; hit.textContent = 'No mapping for \u201c' + inp.value + '\u201d — it would search your history instead.'; }
+    if (key) { hit.className = 'hit'; hit.textContent = expand(M[key]) + '\n\n\u21b5 pastes this'; }
+    else { hit.className = 'hit none'; hit.textContent = 'No mapping for \u201c' + inp.value + '\u201d \u2014 it would search your history instead.'; }
   }
   inp.addEventListener('input', show); show();
+})();
+
+// ---------- copy checksum ----------
+(function () {
+  const b = document.getElementById('copySha'), c = document.getElementById('sha');
+  if (!b) return;
+  b.onclick = async () => { try { await navigator.clipboard.writeText(c.textContent.trim()); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); } catch (e) {} };
 })();

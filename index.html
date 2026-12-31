@@ -76,13 +76,14 @@
     <pre class="code"># Preferences → Mappings
 mail=ada@example.com
 url=https://10.0.0.1/some/very/long/path?x=1
-sig=Thanks,\nAda</pre>
+sig=Thanks,\nAda
+standup=Standup {{date}} ({{weekday}})\nYesterday: </pre>
   </div>
   <div class="mapdemo">
     <label for="mapKey">Search box</label>
     <input id="mapKey" value="url" spellcheck="false" autocomplete="off">
     <div id="mapHit" class="hit"></div>
-    <p class="fine">Try <b>mail</b>, <b>url</b> or <b>sig</b>.</p>
+    <p class="fine">Try <b>mail</b>, <b>url</b>, <b>sig</b> or <b>standup</b>. Variables like <code>{{date}}</code>, <code>{{time}}</code>, <code>{{uuid}}</code> and <code>{{clipboard}}</code> are filled in when you paste.</p>
   </div>
 </section>
 
@@ -97,6 +98,9 @@ sig=Thanks,\nAda</pre>
     <article class="card"><h3>Screenshot OCR</h3><p>Text inside copied images is read on your Mac with Apple Vision, then becomes searchable. Paste the words from a picture.</p></article>
     <article class="card"><h3>Visual diff</h3><p>Mark two entries with <kbd>⌘D</kbd> and see a side-by-side diff with word-level highlights. Paste either side, the merge, or the diff.</p></article>
     <article class="card"><h3>Mappings</h3><p>Key=value shortcuts you search for, not memorize. Type <i>mail</i>, press <kbd>↵</kbd>.</p></article>
+    <article class="card"><h3>Variables</h3><p>Snippets and mappings can hold <code>{{date}}</code>, <code>{{time}}</code>, <code>{{weekday}}</code>, <code>{{uuid}}</code> and <code>{{clipboard}}</code>. They are filled in at paste time, with custom formats like <code>{{date:dd MMM yyyy}}</code>.</p></article>
+    <article class="card"><h3>Sensitive items</h3><p>Mark any entry as sensitive: it is masked in every list, left out of search, flagged as concealed when pasted and wiped from the clipboard after 30 seconds. Optional Touch ID before pasting.</p></article>
+    <article class="card"><h3>Share with your team</h3><p>Export your mappings and snippets to a file and import a teammate&rsquo;s. Existing entries are never overwritten, and sensitive snippets stay out unless you ask.</p></article>
     <article class="card"><h3>Calm by default</h3><p>No duplicates, even across spaces and line breaks. One instance only. Files are ignored unless you opt in, so history stays fast.</p></article>
     <article class="card"><h3>Looks like home</h3><p>Light, dark or follow the system. Lives quietly in your menu bar.</p></article>
   </div>
@@ -115,6 +119,7 @@ sig=Thanks,\nAda</pre>
     <li>No account, no cloud, no analytics. History lives in a local database on your Mac.</li>
     <li>Screenshot text is recognized on-device with Apple Vision.</li>
     <li>Password-manager and other &ldquo;concealed&rdquo; copies are skipped automatically.</li>
+    <li>Mark your own secrets as sensitive: masked, not searchable, auto-cleared from the clipboard, optional Touch ID. (Masked, not encrypted.)</li>
     <li>Ignore any app (1Password, Keychain&hellip;) and exclude patterns with regex (OTPs, tokens).</li>
     <li>Copying files in Finder is off by default so large files never bloat your history.</li>
   </ul>
@@ -126,7 +131,13 @@ sig=Thanks,\nAda</pre>
   <h2>Get CopyBrain</h2>
   <p class="sub">Free for Mac. Drag to Applications and press <kbd>⇧⌘V</kbd>.</p>
   <a class="btn big" id="dmg" href="https://github.com/avinashbhatv/copybrain/releases/latest/download/CopyBrain.dmg" download>Download CopyBrain.dmg</a>
-  <p class="fine">Version 1.0.0 · macOS 13+ · Apple Silicon &amp; Intel</p>
+  <p class="fine">Version 1.1.0 · macOS 13+ · Apple Silicon &amp; Intel</p>
+  <div class="sha">
+    <span class="sha-label">SHA-256</span>
+    <code id="sha">2087b6ea5d57f2baf6299102bc486c34e1711cfafe55d295a3f94bb4ac4f5c19</code>
+    <button id="copySha" class="chip" type="button">Copy</button>
+  </div>
+  <p class="fine">Verify before you open it: <code>shasum -a 256 ~/Downloads/CopyBrain.dmg</code> should print the same value.</p>
   <p class="fine win"><b>Windows or Linux?</b> Not yet. CopyBrain is a native macOS app. A Windows version would be a separate rebuild, and there isn&rsquo;t one today.</p>
 </section>
 
@@ -143,6 +154,7 @@ sig=Thanks,\nAda</pre>
   <details><summary>macOS says &ldquo;CopyBrain can&rsquo;t be opened&rdquo;</summary><p>Right-click the app and choose Open. On macOS 15, you can also go to System Settings &rarr; Privacy &amp; Security and click <i>Open Anyway</i>. Or run <code>xattr -dr com.apple.quarantine /Applications/CopyBrain.app</code> in Terminal.</p></details>
   <details><summary>It says Accessibility permission is required, but I already allowed it</summary><p>After an update the old permission can go stale. In System Settings &rarr; Accessibility, remove CopyBrain with the minus button, add it again and switch it on.</p></details>
   <details><summary>Why do I see each copy twice?</summary><p>That happens when two copies of the app are running. Current versions allow only one. Quit extras in Activity Monitor and update.</p></details>
+  <details><summary>How do I know the download is genuine?</summary><p>Compare its SHA-256 checksum with the one shown above the download button (and in the release notes on GitHub). Run <code>shasum -a 256 ~/Downloads/CopyBrain.dmg</code> in Terminal. If the values differ, don&rsquo;t open the file.</p></details>
   <details><summary>Does it store the files I copy?</summary><p>No, not by default. Turn on <i>Also capture files copied in Finder</i> in Preferences &rarr; General if you want that. Screenshots and images copied from apps always work.</p></details>
 </section>
 </main>
