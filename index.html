@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CopyBrain — the clipboard that remembers</title>
+<meta name="description" content="CopyBrain is a free macOS menu-bar clipboard manager for developers: searchable history, snippets, key-value mappings, smart paste transforms, screenshot OCR and visual diff. Everything stays on your Mac.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<canvas id="neurons" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>CopyBrain</span></a>
+  <nav>
+    <a href="#try">Try it</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#install">Install</a>
+    <button id="theme" class="ghost" aria-label="Toggle light and dark theme">Theme</button>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">macOS menu-bar app · free · private</p>
+    <h1>Your clipboard<br>has a <span class="grad">brain</span> now.</h1>
+    <p class="lead">Copy anything. Hit <kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd>. Find it, reshape it and paste it &mdash; text, links, screenshots and all. Built for people who copy and paste a hundred times a day.</p>
+    <div class="cta">
+      <a class="btn big" href="#download">Download for Mac</a>
+      <a class="btn big outline" href="#try">Try it in your browser</a>
+    </div>
+    <p class="fine">Apple Silicon &amp; Intel · macOS 13 or later · about 4 MB</p>
+  </div>
+
+  <div class="stage" aria-label="Animated preview of the CopyBrain popup">
+    <div class="popup">
+      <div class="p-search"><span class="mag"></span><span id="typed"></span><span class="caret"></span></div>
+      <ul id="results"></ul>
+      <div class="p-foot"><span><kbd>↵</kbd> paste</span><span><kbd>⌥↵</kbd> transform</span><span><kbd>⌘D</kbd> diff</span><span><kbd>⌫</kbd> delete</span></div>
+    </div>
+    <div class="orbit o1">Smart paste</div>
+    <div class="orbit o2">OCR</div>
+    <div class="orbit o3">Mappings</div>
+  </div>
+</section>
+
+<!-- ============ PLAYGROUND ============ -->
+<section id="try" class="block">
+  <h2>Try the <span class="grad">⌥↵</span> trick right here</h2>
+  <p class="sub">In CopyBrain, hold <kbd>⌥</kbd> and press <kbd>↵</kbd> on any entry to paste it transformed. This playground runs the same kind of transforms in your browser &mdash; nothing leaves this page.</p>
+  <div class="play">
+    <div class="play-col">
+      <label for="src">Your clip</label>
+      <textarea id="src" spellcheck="false">{"user":"ada","roles":["admin","dev"],"active":true}</textarea>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="play-col">
+      <label for="out">Pasted as <span id="which">—</span></label>
+      <textarea id="out" spellcheck="false" readonly placeholder="Pick a transform"></textarea>
+      <button id="copyOut" class="btn small outline">Copy result</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPPINGS ============ -->
+<section class="block split">
+  <div>
+    <h2>Type a word. <span class="grad">Paste a paragraph.</span></h2>
+    <p class="sub">Mappings turn short keys into the long things you retype all day: email addresses, internal URLs, commands, canned replies. Define them once in Preferences, then just type the key into the search box and press <kbd>↵</kbd>.</p>
+    <pre class="code"># Preferences → Mappings
+mail=ada@example.com
+url=https://10.0.0.1/some/very/long/path?x=1
+sig=Thanks,\nAda</pre>
+  </div>
+  <div class="mapdemo">
+    <label for="mapKey">Search box</label>
+    <input id="mapKey" value="url" spellcheck="false" autocomplete="off">
+    <div id="mapHit" class="hit"></div>
+    <p class="fine">Try <b>mail</b>, <b>url</b> or <b>sig</b>.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" class="block">
+  <h2>Every <span class="grad">synapse</span>, no clutter</h2>
+  <div class="grid">
+    <article class="card"><h3>Instant history</h3><p>Everything you copy is saved and searchable. Open with <kbd>⇧⌘V</kbd>, the search box is already focused. Arrow keys, <kbd>↵</kbd> to paste, <kbd>⌫</kbd> to delete.</p></article>
+    <article class="card"><h3>Quick slots</h3><p>Assign your most-used clips to <kbd>⌘1</kbd>&ndash;<kbd>⌘9</kbd> and paste them without even looking at the list.</p></article>
+    <article class="card"><h3>Favorites &amp; snippets</h3><p>Star what matters so it never expires, pin it on top, give it a name like <i>kubectl ctx</i> or <i>jira template</i>.</p></article>
+    <article class="card"><h3>Smart paste</h3><p>JSON pretty, minify and escape. Base64. URL encode. camelCase to snake_case. Sort and dedupe lines. Plain text. One keystroke away with <kbd>⌥↵</kbd> or ⌥-click.</p></article>
+    <article class="card"><h3>Screenshot OCR</h3><p>Text inside copied images is read on your Mac with Apple Vision, then becomes searchable. Paste the words from a picture.</p></article>
+    <article class="card"><h3>Visual diff</h3><p>Mark two entries with <kbd>⌘D</kbd> and see a side-by-side diff with word-level highlights. Paste either side, the merge, or the diff.</p></article>
+    <article class="card"><h3>Mappings</h3><p>Key=value shortcuts you search for, not memorize. Type <i>mail</i>, press <kbd>↵</kbd>.</p></article>
+    <article class="card"><h3>Calm by default</h3><p>No duplicates, even across spaces and line breaks. One instance only. Files are ignored unless you opt in, so history stays fast.</p></article>
+    <article class="card"><h3>Looks like home</h3><p>Light, dark or follow the system. Lives quietly in your menu bar.</p></article>
+  </div>
+
+  <h3 class="mini">Visual diff, at a glance</h3>
+  <div class="diff">
+    <div><span class="tag">A</span><code>server: <del>staging</del>.example.com<br>retries: <del>3</del><br>timeout: 30</code></div>
+    <div><span class="tag">B</span><code>server: <ins>prod</ins>.example.com<br>retries: <ins>5</ins><br>timeout: 30</code></div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section id="privacy" class="block privacy">
+  <h2>Your memory stays <span class="grad">in your head</span></h2>
+  <ul class="checks">
+    <li>No account, no cloud, no analytics. History lives in a local database on your Mac.</li>
+    <li>Screenshot text is recognized on-device with Apple Vision.</li>
+    <li>Password-manager and other &ldquo;concealed&rdquo; copies are skipped automatically.</li>
+    <li>Ignore any app (1Password, Keychain&hellip;) and exclude patterns with regex (OTPs, tokens).</li>
+    <li>Copying files in Finder is off by default so large files never bloat your history.</li>
+  </ul>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download" class="block dl">
+  <img src="assets/icon.png" alt="" width="96" height="96">
+  <h2>Get CopyBrain</h2>
+  <p class="sub">Free for Mac. Drag to Applications and press <kbd>⇧⌘V</kbd>.</p>
+  <a class="btn big" id="dmg" href="https://github.com/avinashbhatv/copybrain/releases/latest/download/CopyBrain.dmg" download>Download CopyBrain.dmg</a>
+  <p class="fine">Version 1.0.0 · macOS 13+ · Apple Silicon &amp; Intel</p>
+  <p class="fine win"><b>Windows or Linux?</b> Not yet. CopyBrain is a native macOS app. A Windows version would be a separate rebuild, and there isn&rsquo;t one today.</p>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section id="install" class="block">
+  <h2>Install in <span class="grad">three moves</span></h2>
+  <ol class="steps">
+    <li><b>Drag</b><span>Open the DMG and drag CopyBrain into Applications.</span></li>
+    <li><b>Open once</b><span>macOS may say it&rsquo;s from an unidentified developer, because the app isn&rsquo;t notarized by Apple yet. Right-click CopyBrain, choose <i>Open</i>, then <i>Open</i> again. You only do this once.</span></li>
+    <li><b>Allow Accessibility</b><span>CopyBrain needs it to paste for you. System Settings &rarr; Privacy &amp; Security &rarr; Accessibility. Then press <kbd>⇧⌘V</kbd>.</span></li>
+  </ol>
+
+  <h3 class="mini">Questions</h3>
+  <details><summary>macOS says &ldquo;CopyBrain can&rsquo;t be opened&rdquo;</summary><p>Right-click the app and choose Open. On macOS 15, you can also go to System Settings &rarr; Privacy &amp; Security and click <i>Open Anyway</i>. Or run <code>xattr -dr com.apple.quarantine /Applications/CopyBrain.app</code> in Terminal.</p></details>
+  <details><summary>It says Accessibility permission is required, but I already allowed it</summary><p>After an update the old permission can go stale. In System Settings &rarr; Accessibility, remove CopyBrain with the minus button, add it again and switch it on.</p></details>
+  <details><summary>Why do I see each copy twice?</summary><p>That happens when two copies of the app are running. Current versions allow only one. Quit extras in Activity Monitor and update.</p></details>
+  <details><summary>Does it store the files I copy?</summary><p>No, not by default. Turn on <i>Also capture files copied in Finder</i> in Preferences &rarr; General if you want that. Screenshots and images copied from apps always work.</p></details>
+</section>
+</main>
+
+<footer>
+  <span class="pill">© 2026 - Avinash Bhat</span>
+  <p>CopyBrain is a personal project. Not affiliated with Apple.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
