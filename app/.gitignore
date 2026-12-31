@@ -1,0 +1,6 @@
+.cursor-ai/
+.build/
+.idea/
+.DS_Store
+*.dmg
+*.pkg
